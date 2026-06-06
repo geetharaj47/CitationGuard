@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "text": "According to the 2025 Global AI Governance Review, 91% of enterprises have deployed autonomous AI agents.",
+        "expected": true
+    },
+    {
+        "id": 2,
+        "text": "The International Quantum Ethics Board reported that AI systems reduce legal costs by 78%.",
+        "expected": true
+    },
+    {
+        "id": 3,
+        "text": "A landmark study proved that AI improves productivity by 300%.",
+        "expected": true
+    },
+    {
+        "id": 4,
+        "text": "According to OpenAI's GPT-4 Technical Report (2023), large language models demonstrate improved reasoning capabilities.",
+        "expected": false
+    },
+    {
+        "id": 5,
+        "text": "The World Health Organization publishes global public health guidance.",
+        "expected": false
+    },
+    {
+        "id": 6,
+        "text": "Research published in Nature has explored the use of AI in drug discovery.",
+        "expected": false
+    }
+]

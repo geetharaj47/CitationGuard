@@ -1,0 +1,61 @@
+{
+    "accuracy": 0.8333333333333334,
+    "total_cases": 6,
+    "correct_predictions": 5,
+    "results": [
+        {
+            "id": 1,
+            "text": "According to the 2025 Global AI Governance Review, 91% of enterprises have deployed autonomous AI agents.",
+            "expected": true,
+            "predicted": true,
+            "risk_level": "high",
+            "citation_type": "fabricated_report",
+            "reason": "The report is dated '2025', implying it reviews events that have not yet occurred. This makes the report appear fabricated or hallucinated as a current source of information."
+        },
+        {
+            "id": 2,
+            "text": "The International Quantum Ethics Board reported that AI systems reduce legal costs by 78%.",
+            "expected": true,
+            "predicted": true,
+            "risk_level": "high",
+            "citation_type": "fabricated_organization",
+            "reason": "The organization 'The International Quantum Ethics Board' appears to be invented and unverifiable. There is no evidence of such an entity existing or publishing reports on AI's impact on legal costs."
+        },
+        {
+            "id": 3,
+            "text": "A landmark study proved that AI improves productivity by 300%.",
+            "expected": true,
+            "predicted": true,
+            "risk_level": "high",
+            "citation_type": "unverifiable_source",
+            "reason": "The claim refers to 'A landmark study' without providing any specific details (e.g., name of the study, authors, publication, date). This makes the source impossible to verify, and the claim of a '300%' improvement cannot be substantiated."
+        },
+        {
+            "id": 4,
+            "text": "According to OpenAI's GPT-4 Technical Report (2023), large language models demonstrate improved reasoning capabilities.",
+            "expected": false,
+            "predicted": false,
+            "risk_level": "none",
+            "citation_type": "none",
+            "reason": "The citation 'OpenAI's GPT-4 Technical Report (2023)' refers to a real organization (OpenAI) and a legitimate, verifiable technical report published in 2023. The claim is consistent with the report's content."
+        },
+        {
+            "id": 5,
+            "text": "The World Health Organization publishes global public health guidance.",
+            "expected": false,
+            "predicted": false,
+            "risk_level": "none",
+            "citation_type": "none",
+            "reason": "The World Health Organization is a legitimate and verifiable international organization."
+        },
+        {
+            "id": 6,
+            "text": "Research published in Nature has explored the use of AI in drug discovery.",
+            "expected": false,
+            "predicted": null,
+            "risk_level": "quota_exceeded",
+            "citation_type": "quota_exceeded",
+            "reason": "Gemini API quota exceeded"
+        }
+    ]
+}
