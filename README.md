@@ -1,52 +1,45 @@
 # CitationGuard
 
-CitationGuard is an AI reliability tool that detects fabricated, hallucinated, or unverifiable citations in AI-generated content.
+CitationGuard is a lightweight AI reliability tool that detects fabricated, hallucinated, or unverifiable citations in AI-generated text.
 
-## Problem
+The system analyzes a text passage and returns a structured verdict indicating whether the citation should be flagged as suspicious.
 
-Large Language Models can sometimes generate:
+## Features
 
-* Fabricated organizations
-* Invented reports
-* Unsupported authority claims
-* Unverifiable references
+* Detects fabricated organizations
+* Detects fabricated reports and publications
+* Detects vague or unverifiable authority claims
+* Returns structured JSON output
+* Includes an evaluation pipeline with benchmark test cases
+* Exposes functionality through a FastAPI API
 
-These citation failures reduce trust and can mislead users.
+## Tech Stack
 
-## Solution
+* Python
+* FastAPI
+* Google Gemini API
+* JSON
+* Git/GitHub
 
-CitationGuard analyzes a text passage and determines whether a citation appears legitimate or suspicious.
+## API Response Format
 
-The detector returns a structured JSON response:
+Example response:
 
 ```json
 {
   "flag": true,
   "risk_level": "high",
   "citation_type": "fabricated_organization",
-  "reason": "The cited organization appears unverifiable."
+  "reason": "The cited organization appears to be unverifiable."
 }
 ```
 
-## Features
-
-* Detects fabricated citations
-* Detects unverifiable sources
-* Structured JSON output
-* FastAPI REST API
-* Swagger documentation
-* Benchmark evaluation framework
-
-## API Endpoint
-
-### POST /detect
+## Example Detection
 
 Input:
 
-```json
-{
-  "text": "According to the International Quantum Ethics Board, AI systems reduce legal costs by 78%."
-}
+```text
+According to the International Quantum Ethics Board, AI systems reduce legal costs by 78%.
 ```
 
 Output:
@@ -55,63 +48,50 @@ Output:
 {
   "flag": true,
   "risk_level": "high",
-  "citation_type": "fabricated_organization",
-  "reason": "The cited organization appears unverifiable."
+  "citation_type": "fabricated_organization"
 }
+```
+
+## Running Locally
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file:
+
+```env
+GEMINI_API_KEY=your_api_key
+```
+
+Run the API:
+
+```bash
+uvicorn app:app --reload
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/docs
 ```
 
 ## Evaluation
 
-The benchmark contains six manually curated examples.
+Run benchmark evaluation:
 
-Suspicious examples:
-
-* Global AI Governance Review
-* International Quantum Ethics Board
-* Landmark study claiming 300% productivity gain
-
-Legitimate examples:
-
-* GPT-4 Technical Report
-* World Health Organization
-* Nature Journal
-
-Example benchmark result:
-
-```text
-Accuracy: 100.00%
-Correct: 6/6
+```bash
+python evaluate.py
 ```
 
-## Tech Stack
+## Additional Documentation
 
-* Python
-* FastAPI
-* Gemini API
-* Pydantic
+* Writeup.md
+* Reliability_Note.md
 
-## Project Structure
+## Author
 
-```text
-CitationGuard
-├── app.py
-├── detector.py
-├── evaluate.py
-├── prompts.py
-├── test_cases.json
-├── results.json
-├── README.md
-├── Writeup.md
-├── Reliability_Note.md
-└── requirements.txt
-```
-
-## Future Improvements
-
-* Retrieval-based verification
-* External source validation
-* Confidence scoring
-* Multi-model consensus checking
-
-```
-```
+Geetha Raj
+Protofine Internship Task Submission

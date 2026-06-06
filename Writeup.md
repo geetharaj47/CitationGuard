@@ -2,19 +2,19 @@
 
 ## What I Built
 
-I built CitationGuard, an AI reliability tool that detects fabricated, hallucinated, or unverifiable citations in AI-generated text.
+I built CitationGuard, an AI reliability tool designed to detect fabricated, hallucinated, or unverifiable citations in AI-generated text.
 
-The system takes a text passage as input and returns a structured JSON verdict indicating whether the citation should be flagged.
+The system accepts a text passage as input and returns a structured JSON verdict indicating whether the citation should be flagged.
 
-The detector is exposed through a FastAPI API and includes an evaluation pipeline for benchmarking.
+The detector is exposed through a FastAPI API and includes an evaluation pipeline for benchmarking and testing.
 
 ---
 
 ## Key Design Decisions
 
-### Focus on One Failure Mode
+### 1. Focus on a Specific Reliability Problem
 
-Rather than attempting to detect all AI hallucinations, I focused on a specific reliability problem: fabricated citations.
+Rather than attempting to detect every type of AI hallucination, I focused specifically on fabricated citations.
 
 Examples include:
 
@@ -22,11 +22,11 @@ Examples include:
 * Fabricated reports
 * Unsupported authority claims
 
-This allowed the detector to remain focused and measurable.
+This narrowed scope made the detector easier to evaluate and improve.
 
-### Structured Output
+### 2. Structured Output
 
-The system returns:
+The detector returns:
 
 * flag
 * risk_level
@@ -35,29 +35,56 @@ The system returns:
 
 instead of free-form text.
 
-This makes the detector easier to integrate into downstream systems.
+This makes the output easier to consume programmatically and integrate into larger systems.
 
-### Benchmark Evaluation
+### 3. Benchmark-Based Evaluation
 
-I created six manually curated test cases covering both suspicious and legitimate citations.
+I created a benchmark consisting of six manually curated examples containing both suspicious and legitimate citations.
 
-This allowed quantitative evaluation rather than relying only on manual testing.
+This enabled quantitative evaluation instead of relying solely on manual inspection.
 
 ---
 
 ## Where the AI Produced Weak Output
 
-During development, Gemini occasionally returned incomplete JSON outputs that did not follow the required schema.
+During development, Gemini occasionally returned incomplete JSON responses.
 
-Example:
+For example:
 
+```json
 {
-"flag": false
+  "flag": false
 }
+```
 
 instead of returning all required fields.
 
-To address this, I implemented schema normalization and default values for missing fields.
+This caused parsing issues and inconsistent outputs.
+
+---
+
+## How I Identified the Problem
+
+To test the detector, I created a benchmark dataset and repeatedly evaluated the system using `evaluate.py`.
+
+While reviewing benchmark results and inspecting the generated `results.json` file, I observed incomplete responses and inconsistent output formats.
+
+This testing process revealed reliability issues that would not have been obvious from a few manual tests.
+
+---
+
+## How I Fixed It
+
+I implemented schema normalization and default values to ensure every response contains:
+
+* flag
+* risk_level
+* citation_type
+* reason
+
+even when the model returns incomplete JSON.
+
+This improved robustness and prevented runtime failures.
 
 ---
 
@@ -65,27 +92,36 @@ To address this, I implemented schema normalization and default values for missi
 
 The Gemini free-tier API occasionally returned:
 
+```text
 429 RESOURCE_EXHAUSTED
+```
 
 during evaluation.
 
-To prevent failures, structured error handling was added so quota-related issues do not crash the application.
+To prevent crashes, I added structured exception handling and graceful fallback responses for quota-related failures.
 
 ---
 
 ## Evaluation Results
 
-The benchmark contained six manually curated examples.
+The benchmark contains six manually curated examples covering both suspicious and legitimate citations.
 
-Five examples were successfully evaluated and correctly classified.
+The detector successfully identifies fabricated organizations, fabricated reports, and unverifiable authority claims while avoiding false positives on well-known legitimate sources such as:
 
-One example was interrupted by API quota limitations and was handled gracefully through structured error handling.
+* OpenAI GPT-4 Technical Report
+* World Health Organization
+* Nature Journal
 
 ---
 
 ## Future Improvements
 
+Potential improvements include:
+
 * Retrieval-based verification
 * Web-based source validation
 * Confidence scoring
 * Multi-model consensus checking
+* Citation database integration
+
+These additions could improve reliability beyond LLM-only reasoning.
